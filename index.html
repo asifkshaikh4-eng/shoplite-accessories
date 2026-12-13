@@ -3,137 +3,187 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShopLite | Everyday Tech</title>
+  <title>ShopLite | Everyday Tech, Upgraded</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body class="home-page">
-  <div class="announcement">Demo store · Free delivery on orders of ₹1,000 or more</div>
-  <header class="site-header">
-    <div class="container nav">
-      <a href="#top" class="logo">shop<span>lite.</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#top" class="home-nav-link">Home</a>
-        <a href="#products">Shop</a>
-        <a href="login.html" id="account-link">Login</a>
-        <a href="#cart" class="cart-link">Cart <span id="cart-count">0</span></a>
+  <div class="store-notice">Free demo delivery on orders of ₹1,000 or more <span>·</span> India</div>
+  <header class="store-header">
+    <div class="container store-nav">
+      <a href="#top" class="logo" aria-label="ShopLite home">shop<span>lite.</span></a>
+      <nav class="store-categories" aria-label="Main categories">
+        <button type="button" data-browse="Audio">Audio</button>
+        <button type="button" data-browse="Charging">Charging</button>
+        <button type="button" data-browse="Accessories">Accessories</button>
       </nav>
+      <div class="store-actions">
+        <form class="header-search" id="header-search">
+          <label class="sr-only" for="quick-search">Search the store</label>
+          <input id="quick-search" type="search" placeholder="Find your tech">
+          <button type="submit" aria-label="Search products"><span class="search-icon" aria-hidden="true"></span></button>
+        </form>
+        <a class="account-action" href="login.html" id="account-link">Login</a>
+        <a class="cart-link" href="#cart">Cart <span id="cart-count">0</span></a>
+      </div>
     </div>
   </header>
 
-  <main id="top" class="container">
-    <section class="hero hero-carousel" aria-label="Featured products" aria-roledescription="carousel">
-      <div class="hero-copy">
-        <p class="eyebrow" id="hero-eyebrow">EVERYDAY AUDIO</p>
-        <h1 id="hero-title">Good tech.<br>Better days.</h1>
-        <p id="hero-description">Discover immersive sound and comfortable headphones for every part of your day.</p>
-        <div class="hero-actions">
-          <a class="hero-button" id="hero-link" href="product.html?id=1">Shop headphones <span aria-hidden="true">→</span></a>
-          <a class="hero-secondary" href="#products">Explore all products</a>
+  <main id="top">
+    <!-- Banners run automatically. Each photograph is a local asset. -->
+    <section class="promotion-carousel" aria-label="Featured products" aria-roledescription="carousel">
+      <article class="promotion-slide active" data-slide="0">
+        <img class="promotion-photo" src="images/banner-audio.jpg" alt="" fetchpriority="high">
+        <div class="promotion-shade"></div>
+        <div class="container promotion-content">
+          <p class="promotion-label">STUDIO WIRELESS</p>
+          <h1>Sound without<br>limits.</h1>
+          <p class="promotion-description">Rich audio. Everyday comfort. A wireless listening experience that goes wherever you do.</p>
+          <p class="promotion-price">₹2,499</p>
+          <a class="promotion-button" href="product.html?id=1">Shop headphones <span aria-hidden="true">→</span></a>
         </div>
-        <div class="carousel-controls" aria-label="Carousel controls">
-          <button type="button" id="previous-slide" class="carousel-arrow" aria-label="Previous featured product">←</button>
-          <div class="carousel-dots" aria-label="Choose featured product">
-            <button type="button" class="carousel-dot active" data-slide="0" aria-label="Show Studio Wireless" aria-pressed="true"></button>
-            <button type="button" class="carousel-dot" data-slide="1" aria-label="Show Power Go" aria-pressed="false"></button>
-            <button type="button" class="carousel-dot" data-slide="2" aria-label="Show Soft Touch Case" aria-pressed="false"></button>
-          </div>
-          <button type="button" id="next-slide" class="carousel-arrow" aria-label="Next featured product">→</button>
-          <button type="button" id="pause-slides" class="carousel-pause" aria-label="Pause slideshow">Pause</button>
+      </article>
+      <article class="promotion-slide promotion-blue" data-slide="1" aria-hidden="true" inert>
+        <img class="promotion-photo" src="images/banner-charging.jpg" alt="">
+        <div class="promotion-shade"></div>
+        <div class="container promotion-content">
+          <p class="promotion-label">POWER GO</p>
+          <h2>Charge up.<br>Go further.</h2>
+          <p class="promotion-description">10,000 mAh of portable power for commutes, travel and every adventure in between.</p>
+          <p class="promotion-price">₹1,299</p>
+          <a class="promotion-button" href="product.html?id=3">Shop power bank <span aria-hidden="true">→</span></a>
         </div>
+      </article>
+      <article class="promotion-slide promotion-warm" data-slide="2" aria-hidden="true" inert>
+        <img class="promotion-photo" src="images/banner-case.jpg" alt="">
+        <div class="promotion-shade"></div>
+        <div class="container promotion-content">
+          <p class="promotion-label">SOFT TOUCH CASE</p>
+          <h2>Protect it.<br>Make it yours.</h2>
+          <p class="promotion-description">A soft, matte sage finish and everyday protection. Give your phone a fresh new look.</p>
+          <p class="promotion-price">₹499</p>
+          <a class="promotion-button" href="product.html?id=5">Shop phone case <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <div class="slide-indicators" aria-hidden="true">
+        <span class="slide-indicator active"></span>
+        <span class="slide-indicator"></span>
+        <span class="slide-indicator"></span>
       </div>
-      <a href="product.html?id=1" class="hero-detail" id="hero-product" aria-label="View Studio Wireless product">
-        <img id="hero-image" src="images/headphones.jpg" alt="Studio Wireless headphones">
-        <div><p>Featured essential</p><strong id="hero-product-name">Studio Wireless</strong><span id="hero-price">₹2,499</span></div>
-      </a>
     </section>
 
-    <div class="benefits" aria-label="Shopping information">
-      <div><span class="benefit-symbol" aria-hidden="true">₹</span><div><strong>Free demo delivery</strong><p>On orders of ₹1,000+</p></div></div>
-      <div><span class="benefit-symbol" aria-hidden="true">◷</span><div><strong>Easy shopping</strong><p>Find and compare products</p></div></div>
-      <div><span class="benefit-symbol" aria-hidden="true">✓</span><div><strong>Simple checkout</strong><p>Try it with a demo account</p></div></div>
+    <div class="container">
+      <section class="quick-collections" aria-labelledby="collection-title">
+        <div class="store-section-heading">
+          <div><p class="store-kicker">SHOP THE COLLECTIONS</p><h2 id="collection-title">Your tech. Your way.</h2></div>
+          <button class="store-text-link" type="button" data-browse="All">Explore all products <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="collection-tiles">
+          <button type="button" class="collection-tile" data-browse="Audio">
+            <img src="images/earbuds.jpg" alt="" loading="lazy">
+            <span class="tile-info"><strong>Audio</strong><span>Headphones &amp; earbuds</span><span class="tile-arrow" aria-hidden="true">→</span></span>
+          </button>
+          <button type="button" class="collection-tile" data-browse="Charging">
+            <img src="images/power-bank-detail.jpg" alt="" loading="lazy">
+            <span class="tile-info"><strong>Charging</strong><span>Power banks &amp; chargers</span><span class="tile-arrow" aria-hidden="true">→</span></span>
+          </button>
+          <button type="button" class="collection-tile" data-browse="Accessories">
+            <img src="images/phone-case-detail.jpg" alt="" loading="lazy">
+            <span class="tile-info"><strong>Accessories</strong><span>Protect &amp; personalize</span><span class="tile-arrow" aria-hidden="true">→</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="budget-promo">
+        <div class="budget-copy">
+          <p class="store-kicker">EVERYDAY VALUE</p>
+          <h2>Small price.<br>Big essentials.</h2>
+          <p>Discover accessories under ₹1,000.</p>
+          <button type="button" class="budget-button" id="budget-browse">Shop under ₹1,000 <span aria-hidden="true">→</span></button>
+        </div>
+        <a href="product.html?id=4" class="budget-product">
+          <img src="images/wall-charger.jpg" alt="Dual Wall Charger">
+          <span><strong>Dual Wall Charger</strong><small>₹699</small></span>
+        </a>
+        <a href="product.html?id=6" class="budget-product">
+          <img src="images/usb-cable.jpg" alt="Braided USB-C cable">
+          <span><strong>Braided USB-C</strong><small>₹349</small></span>
+        </a>
+      </section>
+
+      <section id="products" class="shop-section">
+        <div class="store-section-heading">
+          <div><p class="store-kicker">SHOP ALL</p><h2>Upgrade your everyday</h2></div>
+          <p id="product-count" aria-live="polite">6 products</p>
+        </div>
+        <div class="filters">
+          <div class="categories" id="categories" aria-label="Filter by category">
+            <button class="filter active" data-category="All" aria-pressed="true">All</button>
+            <button class="filter" data-category="Audio" aria-pressed="false">Audio</button>
+            <button class="filter" data-category="Charging" aria-pressed="false">Charging</button>
+            <button class="filter" data-category="Accessories" aria-pressed="false">Accessories</button>
+            <button class="filter" data-category="Budget" aria-pressed="false">Under ₹1,000</button>
+          </div>
+          <div class="search-sort">
+            <label class="sr-only" for="search">Search products</label>
+            <input type="search" id="search" placeholder="Search products">
+            <label class="sr-only" for="sort">Sort products</label>
+            <select id="sort">
+              <option value="default">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+            </select>
+          </div>
+        </div>
+        <div class="shop-layout">
+          <div id="product-list" class="product-grid"></div>
+          <aside id="cart" class="cart-panel" aria-labelledby="cart-title">
+            <div class="cart-heading">
+              <h2 id="cart-title">Your cart</h2>
+              <button id="clear-cart" class="text-button" type="button">Clear</button>
+            </div>
+            <div id="cart-items"></div>
+            <div class="totals">
+              <div><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+              <div><span>Delivery</span><strong id="delivery">₹0</strong></div>
+              <div class="total"><span>Total</span><strong id="total">₹0</strong></div>
+            </div>
+            <button id="checkout" class="checkout" type="button" disabled>Proceed to checkout</button>
+            <p class="small-note">Demo store only. No payment or real order is processed.</p>
+            <p id="message" class="message" role="status"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="shopping-benefits" aria-label="Shopping information">
+        <div><span class="benefit-number" aria-hidden="true">₹</span><div><strong>Free demo delivery</strong><p>On orders of ₹1,000+</p></div></div>
+        <div><span class="benefit-number" aria-hidden="true">✓</span><div><strong>Simple checkout</strong><p>No payment details required</p></div></div>
+        <div><span class="benefit-number" aria-hidden="true">↻</span><div><strong>Order history</strong><p>Review demo orders in your profile</p></div></div>
+      </section>
     </div>
-
-    <section class="browse-section" aria-labelledby="browse-title">
-      <div class="section-heading">
-        <div><h2 id="browse-title">Find your everyday essentials</h2><p class="section-subtitle">Choose a collection to explore.</p></div>
-        <button class="text-button browse-button" type="button" data-browse="All">View all products →</button>
-      </div>
-      <div class="collection-grid">
-        <button class="collection-card collection-audio" type="button" data-browse="Audio">
-          <img src="images/earbuds.jpg" alt="" loading="lazy">
-          <span class="collection-copy"><strong>Audio</strong><span>Headphones &amp; earbuds</span><span class="collection-link">Explore Audio →</span></span>
-        </button>
-        <button class="collection-card collection-charging" type="button" data-browse="Charging">
-          <img src="images/power-bank.jpg" alt="" loading="lazy">
-          <span class="collection-copy"><strong>Charging</strong><span>Power banks, cables &amp; chargers</span><span class="collection-link">Explore Charging →</span></span>
-        </button>
-        <button class="collection-card collection-accessories" type="button" data-browse="Accessories">
-          <img src="images/phone-case.jpg" alt="" loading="lazy">
-          <span class="collection-copy"><strong>Accessories</strong><span>Extra protection for your phone</span><span class="collection-link">Explore Accessories →</span></span>
-        </button>
-      </div>
-    </section>
-
-    <section class="value-banner">
-      <div>
-        <p class="eyebrow">SMALL PRICE, BIG ESSENTIALS</p>
-        <h2>Everyday tech under ₹1,000</h2>
-        <p>Discover practical accessories that fit your budget.</p>
-      </div>
-      <button type="button" class="outline-button" id="budget-browse">Shop under ₹1,000 →</button>
-    </section>
-
-    <section id="products" class="shop-section">
-      <div class="section-heading">
-        <div><p class="eyebrow">THE COLLECTION</p><h2>Find your essentials</h2></div>
-        <p id="product-count" aria-live="polite">6 products</p>
-      </div>
-      <div class="filters">
-        <div class="categories" id="categories" aria-label="Filter by category">
-          <button class="filter active" data-category="All" aria-pressed="true">All</button>
-          <button class="filter" data-category="Audio" aria-pressed="false">Audio</button>
-          <button class="filter" data-category="Charging" aria-pressed="false">Charging</button>
-          <button class="filter" data-category="Accessories" aria-pressed="false">Accessories</button>
-          <button class="filter" data-category="Budget" aria-pressed="false">Under ₹1,000</button>
-        </div>
-        <div class="search-sort">
-          <label class="sr-only" for="search">Search products</label>
-          <input type="search" id="search" placeholder="Search products">
-          <label class="sr-only" for="sort">Sort products</label>
-          <select id="sort">
-            <option value="default">Featured</option>
-            <option value="low">Price: low to high</option>
-            <option value="high">Price: high to low</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="shop-layout">
-        <div id="product-list" class="product-grid"></div>
-        <aside id="cart" class="cart-panel" aria-labelledby="cart-title">
-          <div class="cart-heading">
-            <h2 id="cart-title">Your cart</h2>
-            <button id="clear-cart" class="text-button" type="button">Clear</button>
-          </div>
-          <div id="cart-items"></div>
-          <div class="totals">
-            <div><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
-            <div><span>Delivery</span><strong id="delivery">₹0</strong></div>
-            <div class="total"><span>Total</span><strong id="total">₹0</strong></div>
-          </div>
-          <button id="checkout" class="checkout" type="button" disabled>Proceed to checkout</button>
-          <p class="small-note">Demo store only. No payment or real order is processed.</p>
-          <p id="message" class="message" role="status"></p>
-        </aside>
-      </div>
-    </section>
   </main>
-
-  <footer>
-    <div class="container footer-content">
-      <a href="#top" class="logo">shop<span>lite.</span></a>
-      <p>Frontend learning project · HTML, CSS &amp; JavaScript</p>
+  <footer class="store-footer">
+    <div class="container footer-main">
+      <div>
+        <a href="#top" class="logo">shop<span>lite.</span></a>
+        <p>Everyday tech, thoughtfully selected.</p>
+        <p class="footer-demo">A fictional frontend learning project.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <button type="button" data-browse="Audio">Audio</button>
+        <button type="button" data-browse="Charging">Charging</button>
+        <button type="button" data-browse="Accessories">Accessories</button>
+      </div>
+      <div>
+        <h3>My account</h3>
+        <a href="profile.html">Profile and orders</a>
+        <a href="#cart">Shopping cart</a>
+        <a href="login.html">Demo login</a>
+      </div>
     </div>
+    <div class="container footer-bottom"><span>ShopLite · Demo storefront</span><span>HTML · CSS · JavaScript</span></div>
   </footer>
   <script src="products.js"></script>
   <script src="shop.js"></script>

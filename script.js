@@ -17,7 +17,7 @@ function renderProducts() {
   if (sort.value === "low") visible.sort((a, b) => a.price - b.price);
   if (sort.value === "high") visible.sort((a, b) => b.price - a.price);
 
-  document.getElementById("product-count").textContent = visible.length + " products";
+  document.getElementById("product-count").textContent = visible.length + (visible.length === 1 ? " product" : " products");
   productList.innerHTML = "";
 
   if (visible.length === 0) {
@@ -98,6 +98,8 @@ document.querySelectorAll(".filter").forEach(button => {
 
 function browseCategory(category) {
   search.value = "";
+  const quickSearch = document.getElementById("quick-search");
+  if (quickSearch) quickSearch.value = "";
   selectCategory(category);
   document.getElementById("products").scrollIntoView({ behavior: "auto" });
 }

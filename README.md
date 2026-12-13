@@ -8,9 +8,9 @@ A responsive electronics-accessory storefront built using HTML, CSS and vanilla 
 
 ## Features
 
-- Six sample products with two local, AI-generated product photos per product.
+- Six sample products with two local, AI-generated product photos per product and three original promotional banner images.
 - Individual product pages with descriptions, specifications, image galleries and quantity controls.
-- Dynamic homepage with an automatic, pausable three-product carousel, clickable collection cards and a budget filter.
+- Dynamic homepage with an full-width promotional carousel with new hero artwork, five-second autoplay and no manual controls, clickable collection cards, header search and a budget filter.
 - Demo login and logout using sessionStorage.
 - Dedicated profile page with sample account details, cart count, delivery address and local demo order history.
 - Buy now and checkout pages with a simulated order confirmation; demo order history is saved in localStorage (up to 25 orders).
@@ -33,7 +33,8 @@ For GitHub Pages: upload the contents of this folder into a public repository na
 - `products.js`: sample product information and specifications.
 - `shop.js`: shared cart, calculations and demo session logic.
 - `script.js`: product list, filters and cart interface.
-- `home.js`: featured banner carousel and controls.
+- `home.js`: automatic promotional banners and header search.
+- `home.css`: homepage layout, banner transitions and responsive storefront styles.
 - `product.html` and `product.js`: product details.
 - `login.html` and `login.js`: demo sign-in.
 - `profile.html` and `profile.js`: demo account and order history.
