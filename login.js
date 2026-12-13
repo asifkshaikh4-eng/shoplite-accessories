@@ -1,13 +1,10 @@
-const loginPanel = document.getElementById("login-panel");
-const accountPanel = document.getElementById("account-panel");
 const email = document.getElementById("email");
 const password = document.getElementById("password");
 const loginMessage = document.getElementById("login-message");
 const checkoutNext = new URLSearchParams(window.location.search).get("next") === "checkout";
 
-function showAccount() {
-  loginPanel.hidden = isLoggedIn();
-  accountPanel.hidden = !isLoggedIn();
+if (isLoggedIn()) {
+  window.location.replace(checkoutNext ? "checkout.html" : "profile.html");
 }
 
 document.getElementById("fill-demo").addEventListener("click", () => {
@@ -29,13 +26,6 @@ document.getElementById("login-form").addEventListener("submit", event => {
     loginMessage.textContent = "Browser session storage is unavailable.";
     return;
   }
-  window.location.href = checkoutNext ? "checkout.html" : "index.html#products";
+  window.location.href = checkoutNext ? "checkout.html" : "profile.html";
 });
 
-document.getElementById("logout").addEventListener("click", () => {
-  setLoggedIn(false);
-  showAccount();
-  loginMessage.textContent = "You have logged out.";
-});
-
-showAccount();

@@ -30,10 +30,24 @@ orderForm.addEventListener("submit", event => {
   const reference = "SL-" + Date.now().toString().slice(-6);
   document.getElementById("order-reference").textContent = "Reference: " + reference;
   document.getElementById("order-amount").textContent = "Order total: " + money(totals.total);
+  const order = {
+    reference: reference,
+    date: new Date().toISOString(),
+    total: totals.total,
+    items: cart.map(item => ({
+      id: item.id,
+      quantity: item.quantity,
+      price: findProduct(item.id).price
+    }))
+  };
+  const saved = saveDemoOrder(order);
+  document.getElementById("order-storage-note").textContent = saved
+    ? "Your demo order is saved in your profile on this browser."
+    : "This browser could not save the demo order history.";
   clearCart();
   document.getElementById("checkout-layout").hidden = true;
   document.getElementById("order-success").hidden = false;
-  // No order or address is transmitted or stored.
+  // Only demo order details are stored locally. Nothing is transmitted.
 });
 
 renderOrder();

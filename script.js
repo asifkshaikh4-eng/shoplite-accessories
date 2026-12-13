@@ -8,7 +8,8 @@ let activeCategory = "All";
 function renderProducts() {
   const term = search.value.trim().toLowerCase();
   let visible = products.filter(product => {
-    const matchesCategory = activeCategory === "All" || product.category === activeCategory;
+    const matchesCategory = activeCategory === "All" || product.category === activeCategory
+      || (activeCategory === "Budget" && product.price < 1000);
     const matchesSearch = (product.name + " " + product.category + " " + product.description).toLowerCase().includes(term);
     return matchesCategory && matchesSearch;
   });
@@ -80,16 +81,32 @@ function updateCart() {
   updateCartCount();
 }
 
-document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click", () => {
-    activeCategory = button.dataset.category;
-    document.querySelectorAll(".filter").forEach(other => {
-      other.classList.toggle("active", other === button);
-      other.setAttribute("aria-pressed", String(other === button));
-    });
-    renderProducts();
+// Both category cards and filter buttons use this same function.
+function selectCategory(category) {
+  activeCategory = category;
+  document.querySelectorAll(".filter").forEach(button => {
+    const selected = button.dataset.category === category;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
   });
+  renderProducts();
+}
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => selectCategory(button.dataset.category));
 });
+
+function browseCategory(category) {
+  search.value = "";
+  selectCategory(category);
+  document.getElementById("products").scrollIntoView({ behavior: "auto" });
+}
+
+document.querySelectorAll("[data-browse]").forEach(button => {
+  button.addEventListener("click", () => browseCategory(button.dataset.browse));
+});
+
+document.getElementById("budget-browse").addEventListener("click", () => browseCategory("Budget"));
 
 search.addEventListener("input", renderProducts);
 sort.addEventListener("change", renderProducts);
@@ -99,6 +116,10 @@ productList.addEventListener("click", event => {
   if (!button) return;
   const added = addToCart(Number(button.dataset.id));
   message.textContent = added ? "Added to your cart." : "Maximum quantity reached.";
+  if (added) {
+    button.textContent = "Added ✓";
+    setTimeout(() => { button.textContent = "+ Add"; }, 1200);
+  }
   updateCart();
 });
 

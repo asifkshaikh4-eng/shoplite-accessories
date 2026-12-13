@@ -93,7 +93,31 @@ function setLoggedIn(value) {
 
 function updateAccountLink() {
   const link = document.getElementById("account-link");
-  if (link) link.textContent = isLoggedIn() ? "Account" : "Login";
+  if (link) {
+    link.textContent = isLoggedIn() ? "Profile" : "Login";
+    link.href = isLoggedIn() ? "profile.html" : "login.html";
+  }
+}
+
+// Demo order history: only fictional product purchases, never passwords or addresses.
+function getDemoOrders() {
+  try {
+    const orders = JSON.parse(localStorage.getItem("shoplite-orders"));
+    return Array.isArray(orders) ? orders : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveDemoOrder(order) {
+  const orders = getDemoOrders();
+  orders.unshift(order);
+  try {
+    localStorage.setItem("shoplite-orders", JSON.stringify(orders.slice(0, 25)));
+    return true;
+  } catch (error) {
+    return false;
+  }
 }
 
 updateCartCount();

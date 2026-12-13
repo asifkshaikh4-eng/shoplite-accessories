@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | ShopLite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><div class="container nav">
+    <a href="index.html" class="logo">shop<span>lite.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Shop</a>
+      <a href="login.html" id="account-link">Login</a>
+      <a href="index.html#cart" class="cart-link">Cart <span id="cart-count">0</span></a>
+    </nav>
+  </div></header>
+  <main class="container inner-page profile-page">
+    <p class="breadcrumb"><a href="index.html">Home</a> / My profile</p>
+    <section id="profile-login" class="form-panel profile-login" hidden>
+      <h1>Welcome to ShopLite.</h1>
+      <p>Sign in with the demo account to see your profile and order history.</p>
+      <a href="login.html" class="hero-button">Login to demo account</a>
+    </section>
+    <div id="profile-content" hidden>
+      <div class="profile-heading">
+        <div><p class="eyebrow">MY ACCOUNT</p><h1>Welcome, Demo Shopper.</h1><p>Manage your sample account and review your demo orders.</p></div>
+        <button type="button" class="outline-button" id="logout">Log out</button>
+      </div>
+      <div class="profile-layout">
+        <aside class="profile-sidebar">
+          <div class="profile-card profile-user">
+            <div class="profile-avatar" aria-hidden="true">DS</div>
+            <h2>Demo Shopper</h2>
+            <p>demo@shoplite.example</p>
+            <span class="profile-session"><span aria-hidden="true">●</span> Demo session active</span>
+          </div>
+          <nav class="profile-menu" aria-label="Account navigation">
+            <a href="#account-details">Account details <span aria-hidden="true">→</span></a>
+            <a href="#orders">My orders <span aria-hidden="true">→</span></a>
+            <a href="#delivery-address">Delivery address <span aria-hidden="true">→</span></a>
+            <a href="index.html#cart">My cart <span aria-hidden="true">→</span></a>
+          </nav>
+        </aside>
+        <div class="profile-main">
+          <section class="profile-stats" aria-label="Account overview">
+            <div><p>Demo orders</p><strong id="order-count">0</strong></div>
+            <div><p>Cart items</p><strong id="profile-cart-count">0</strong></div>
+            <div><p>Demo order total</p><strong id="profile-spend">₹0</strong></div>
+          </section>
+          <section id="account-details" class="profile-card">
+            <h2>Account details</h2>
+            <dl class="profile-details">
+              <div><dt>Full name</dt><dd>Demo Shopper</dd></div>
+              <div><dt>Email address</dt><dd>demo@shoplite.example</dd></div>
+              <div><dt>Account type</dt><dd>Frontend demo account</dd></div>
+              <div><dt>Session</dt><dd>Signed in on this browser tab</dd></div>
+            </dl>
+          </section>
+          <section id="orders" class="profile-card">
+            <div class="section-heading"><h2>My orders</h2><a href="index.html#products" class="details-link">Continue shopping</a></div>
+            <p class="section-subtitle">Your simulated purchases on this browser.</p>
+            <div id="order-history"></div>
+          </section>
+          <section id="delivery-address" class="profile-card">
+            <h2>Delivery address</h2>
+            <p class="section-subtitle">Sample address used for demo checkout.</p>
+            <address class="sample-address"><strong>Demo Shopper</strong><br>123 Sample Street<br>Pune, Maharashtra 411001</address>
+            <p class="small-note">This is a fictional address. No real shipment or payment is processed.</p>
+          </section>
+          <p class="small-note">This profile displays public sample details. Demo order history is stored in localStorage on this browser; no real personal information is collected.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer><div class="container footer-content"><a href="index.html" class="logo">shop<span>lite.</span></a><p>Frontend learning project · HTML, CSS &amp; JavaScript</p></div></footer>
+  <script src="products.js"></script>
+  <script src="shop.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>

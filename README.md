@@ -10,8 +10,10 @@ A responsive electronics-accessory storefront built using HTML, CSS and vanilla 
 
 - Six sample products with two local, AI-generated product photos per product.
 - Individual product pages with descriptions, specifications, image galleries and quantity controls.
+- Dynamic homepage with an automatic, pausable three-product carousel, clickable collection cards and a budget filter.
 - Demo login and logout using sessionStorage.
-- Buy now and checkout pages with a simulated order confirmation.
+- Dedicated profile page with sample account details, cart count, delivery address and local demo order history.
+- Buy now and checkout pages with a simulated order confirmation; demo order history is saved in localStorage (up to 25 orders).
 - Category filters, text search and price sorting.
 - Shopping cart with quantity controls, remove and clear actions.
 - Calculated subtotal, delivery and total.
@@ -31,8 +33,10 @@ For GitHub Pages: upload the contents of this folder into a public repository na
 - `products.js`: sample product information and specifications.
 - `shop.js`: shared cart, calculations and demo session logic.
 - `script.js`: product list, filters and cart interface.
+- `home.js`: featured banner carousel and controls.
 - `product.html` and `product.js`: product details.
 - `login.html` and `login.js`: demo sign-in.
+- `profile.html` and `profile.js`: demo account and order history.
 - `checkout.html` and `checkout.js`: checkout and confirmation.
 - `images/`: local product photos.
 
@@ -46,4 +50,4 @@ Email: `demo@shoplite.example`
 
 Password: `demo123`
 
-These are fixed public test credentials for a client-side simulation, not secure authentication. Only a session flag is stored; the password is not saved. Do not enter real credentials or personal details. No payments, addresses or bookings are transmitted.
+These are fixed public test credentials for a client-side simulation, not secure authentication. A session flag is stored for sign-in, and fictional order details are saved locally in this browser; the password is not saved. Do not enter real credentials or personal details. No payments, addresses or bookings are transmitted.

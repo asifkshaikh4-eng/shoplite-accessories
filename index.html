@@ -6,11 +6,13 @@
   <title>ShopLite | Everyday Tech</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home-page">
+  <div class="announcement">Demo store · Free delivery on orders of ₹1,000 or more</div>
   <header class="site-header">
     <div class="container nav">
       <a href="#top" class="logo">shop<span>lite.</span></a>
       <nav aria-label="Main navigation">
+        <a href="#top" class="home-nav-link">Home</a>
         <a href="#products">Shop</a>
         <a href="login.html" id="account-link">Login</a>
         <a href="#cart" class="cart-link">Cart <span id="cart-count">0</span></a>
@@ -19,17 +21,66 @@
   </header>
 
   <main id="top" class="container">
-    <section class="hero">
+    <section class="hero hero-carousel" aria-label="Featured products" aria-roledescription="carousel">
       <div class="hero-copy">
-        <p class="eyebrow">EVERYDAY ESSENTIALS</p>
-        <h1>Good tech.<br>Better days.</h1>
-        <p>Explore thoughtful accessories for your phone, work and everyday life.</p>
-        <a class="hero-button" href="#products">Explore the collection</a>
+        <p class="eyebrow" id="hero-eyebrow">EVERYDAY AUDIO</p>
+        <h1 id="hero-title">Good tech.<br>Better days.</h1>
+        <p id="hero-description">Discover immersive sound and comfortable headphones for every part of your day.</p>
+        <div class="hero-actions">
+          <a class="hero-button" id="hero-link" href="product.html?id=1">Shop headphones <span aria-hidden="true">→</span></a>
+          <a class="hero-secondary" href="#products">Explore all products</a>
+        </div>
+        <div class="carousel-controls" aria-label="Carousel controls">
+          <button type="button" id="previous-slide" class="carousel-arrow" aria-label="Previous featured product">←</button>
+          <div class="carousel-dots" aria-label="Choose featured product">
+            <button type="button" class="carousel-dot active" data-slide="0" aria-label="Show Studio Wireless" aria-pressed="true"></button>
+            <button type="button" class="carousel-dot" data-slide="1" aria-label="Show Power Go" aria-pressed="false"></button>
+            <button type="button" class="carousel-dot" data-slide="2" aria-label="Show Soft Touch Case" aria-pressed="false"></button>
+          </div>
+          <button type="button" id="next-slide" class="carousel-arrow" aria-label="Next featured product">→</button>
+          <button type="button" id="pause-slides" class="carousel-pause" aria-label="Pause slideshow">Pause</button>
+        </div>
       </div>
-      <a href="product.html?id=1" class="hero-detail" aria-label="View Studio Wireless product">
-        <img src="images/headphones.jpg" alt="Black over-ear wireless headphones">
-        <div><p>Featured essential</p><strong>Studio Wireless</strong><span>₹2,499</span></div>
+      <a href="product.html?id=1" class="hero-detail" id="hero-product" aria-label="View Studio Wireless product">
+        <img id="hero-image" src="images/headphones.jpg" alt="Studio Wireless headphones">
+        <div><p>Featured essential</p><strong id="hero-product-name">Studio Wireless</strong><span id="hero-price">₹2,499</span></div>
       </a>
+    </section>
+
+    <div class="benefits" aria-label="Shopping information">
+      <div><span class="benefit-symbol" aria-hidden="true">₹</span><div><strong>Free demo delivery</strong><p>On orders of ₹1,000+</p></div></div>
+      <div><span class="benefit-symbol" aria-hidden="true">◷</span><div><strong>Easy shopping</strong><p>Find and compare products</p></div></div>
+      <div><span class="benefit-symbol" aria-hidden="true">✓</span><div><strong>Simple checkout</strong><p>Try it with a demo account</p></div></div>
+    </div>
+
+    <section class="browse-section" aria-labelledby="browse-title">
+      <div class="section-heading">
+        <div><h2 id="browse-title">Find your everyday essentials</h2><p class="section-subtitle">Choose a collection to explore.</p></div>
+        <button class="text-button browse-button" type="button" data-browse="All">View all products →</button>
+      </div>
+      <div class="collection-grid">
+        <button class="collection-card collection-audio" type="button" data-browse="Audio">
+          <img src="images/earbuds.jpg" alt="" loading="lazy">
+          <span class="collection-copy"><strong>Audio</strong><span>Headphones &amp; earbuds</span><span class="collection-link">Explore Audio →</span></span>
+        </button>
+        <button class="collection-card collection-charging" type="button" data-browse="Charging">
+          <img src="images/power-bank.jpg" alt="" loading="lazy">
+          <span class="collection-copy"><strong>Charging</strong><span>Power banks, cables &amp; chargers</span><span class="collection-link">Explore Charging →</span></span>
+        </button>
+        <button class="collection-card collection-accessories" type="button" data-browse="Accessories">
+          <img src="images/phone-case.jpg" alt="" loading="lazy">
+          <span class="collection-copy"><strong>Accessories</strong><span>Extra protection for your phone</span><span class="collection-link">Explore Accessories →</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="value-banner">
+      <div>
+        <p class="eyebrow">SMALL PRICE, BIG ESSENTIALS</p>
+        <h2>Everyday tech under ₹1,000</h2>
+        <p>Discover practical accessories that fit your budget.</p>
+      </div>
+      <button type="button" class="outline-button" id="budget-browse">Shop under ₹1,000 →</button>
     </section>
 
     <section id="products" class="shop-section">
@@ -43,6 +94,7 @@
           <button class="filter" data-category="Audio" aria-pressed="false">Audio</button>
           <button class="filter" data-category="Charging" aria-pressed="false">Charging</button>
           <button class="filter" data-category="Accessories" aria-pressed="false">Accessories</button>
+          <button class="filter" data-category="Budget" aria-pressed="false">Under ₹1,000</button>
         </div>
         <div class="search-sort">
           <label class="sr-only" for="search">Search products</label>
@@ -86,5 +138,6 @@
   <script src="products.js"></script>
   <script src="shop.js"></script>
   <script src="script.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>
