@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopLite | Everyday Tech</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="logo">shop<span>lite.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#products">Shop</a>
+        <a href="#cart" class="cart-link">Bag <span id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">EVERYDAY ESSENTIALS</p>
+        <h1>Good tech.<br>Better days.</h1>
+        <p>Explore thoughtful accessories for your phone, work and everyday life.</p>
+        <a class="hero-button" href="#products">Explore the collection</a>
+      </div>
+      <div class="hero-detail">
+        <img src="images/headphones.jpg" alt="Black over-ear wireless headphones">
+        <div><p>Featured essential</p><strong>Studio Wireless</strong><span>₹2,499</span></div>
+      </div>
+    </section>
+
+    <section id="products" class="shop-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Find your essentials</h2></div>
+        <p id="product-count" aria-live="polite">6 products</p>
+      </div>
+      <div class="filters">
+        <div class="categories" id="categories" aria-label="Filter by category">
+          <button class="filter active" data-category="All" aria-pressed="true">All</button>
+          <button class="filter" data-category="Audio" aria-pressed="false">Audio</button>
+          <button class="filter" data-category="Charging" aria-pressed="false">Charging</button>
+          <button class="filter" data-category="Accessories" aria-pressed="false">Accessories</button>
+        </div>
+        <div class="search-sort">
+          <label class="sr-only" for="search">Search products</label>
+          <input type="search" id="search" placeholder="Search products">
+          <label class="sr-only" for="sort">Sort products</label>
+          <select id="sort">
+            <option value="default">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="shop-layout">
+        <div id="product-list" class="product-grid"></div>
+        <aside id="cart" class="cart-panel" aria-labelledby="cart-title">
+          <div class="cart-heading">
+            <h2 id="cart-title">Your bag</h2>
+            <button id="clear-cart" class="text-button" type="button">Clear</button>
+          </div>
+          <div id="cart-items"></div>
+          <div class="totals">
+            <div><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+            <div><span>Delivery</span><strong id="delivery">₹0</strong></div>
+            <div class="total"><span>Total</span><strong id="total">₹0</strong></div>
+          </div>
+          <button id="checkout" class="checkout" type="button" disabled>Place demo order</button>
+          <p class="small-note">Demo store only. No payment or real order is processed.</p>
+          <p id="message" class="message" role="status"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <a href="#top" class="logo">shop<span>lite.</span></a>
+      <p>Frontend learning project · HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
