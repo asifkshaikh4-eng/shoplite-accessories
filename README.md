@@ -8,7 +8,10 @@ A responsive electronics-accessory storefront built using HTML, CSS and vanilla 
 
 ## Features
 
-- Six sample products with local, AI-generated product photos.
+- Six sample products with two local, AI-generated product photos per product.
+- Individual product pages with descriptions, specifications, image galleries and quantity controls.
+- Demo login and logout using sessionStorage.
+- Buy now and checkout pages with a simulated order confirmation.
 - Category filters, text search and price sorting.
 - Shopping cart with quantity controls, remove and clear actions.
 - Calculated subtotal, delivery and total.
@@ -25,9 +28,22 @@ For GitHub Pages: upload the contents of this folder into a public repository na
 
 - `index.html`: page structure and controls.
 - `style.css`: layout, colours and responsive media queries.
-- `script.js`: sample data, filter/sort, cart logic and localStorage.
+- `products.js`: sample product information and specifications.
+- `shop.js`: shared cart, calculations and demo session logic.
+- `script.js`: product list, filters and cart interface.
+- `product.html` and `product.js`: product details.
+- `login.html` and `login.js`: demo sign-in.
+- `checkout.html` and `checkout.js`: checkout and confirmation.
 - `images/`: local product photos.
 
 ## Scope
 
 This is not a real ecommerce business. Prices and products are fictional and the checkout is a demonstration.
+
+## Demo account
+
+Email: `demo@shoplite.example`
+
+Password: `demo123`
+
+These are fixed public test credentials for a client-side simulation, not secure authentication. Only a session flag is stored; the password is not saved. Do not enter real credentials or personal details. No payments, addresses or bookings are transmitted.

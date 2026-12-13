@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account | ShopLite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><div class="container nav">
+    <a href="index.html" class="logo">shop<span>lite.</span></a>
+    <nav aria-label="Main navigation"><a href="index.html#products">Shop</a><a href="login.html" id="account-link">Login</a><a href="index.html#cart" class="cart-link">Cart <span id="cart-count">0</span></a></nav>
+  </div></header>
+  <main class="container inner-page account-page">
+    <section class="form-panel" id="login-panel">
+      <p class="eyebrow">DEMO ACCOUNT</p>
+      <h1>Welcome back.</h1>
+      <p>Sign in with the sample credentials to try the shopping experience.</p>
+      <div class="demo-box">
+        <strong>Try the demo account</strong>
+        <p>Email: demo@shoplite.example<br>Password: demo123</p>
+        <button id="fill-demo" type="button" class="text-button">Use demo credentials</button>
+      </div>
+      <form id="login-form">
+        <label for="email">Demo email</label>
+        <input id="email" type="email" placeholder="demo@shoplite.example" autocomplete="off" required>
+        <label for="password">Demo password</label>
+        <input id="password" type="password" autocomplete="off" required>
+        <button class="checkout form-submit" type="submit">Login</button>
+      </form>
+      <p id="login-message" class="message" role="status"></p>
+      <p class="small-note">This is not secure authentication. Use only the provided fictional credentials; never enter a real password.</p>
+    </section>
+    <section class="form-panel" id="account-panel" hidden>
+      <p class="eyebrow">YOUR DEMO ACCOUNT</p>
+      <h1>Hello, Demo Shopper.</h1>
+      <p>You're signed in for this browser tab. No real account has been created.</p>
+      <a href="index.html#products" class="hero-button">Continue shopping</a>
+      <button type="button" id="logout" class="outline-button form-submit">Log out</button>
+    </section>
+  </main>
+  <footer><div class="container footer-content"><a href="index.html" class="logo">shop<span>lite.</span></a><p>Frontend learning project · HTML, CSS &amp; JavaScript</p></div></footer>
+  <script src="products.js"></script><script src="shop.js"></script><script src="login.js"></script>
+</body>
+</html>

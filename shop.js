@@ -1,0 +1,105 @@
+// Shared cart and demo session used by every page.
+let cart = [];
+
+try {
+  const saved = JSON.parse(localStorage.getItem("shoplite-cart"));
+  if (Array.isArray(saved)) {
+    cart = saved.filter(item => item && products.some(product => product.id === item.id)
+      && Number.isInteger(item.quantity) && item.quantity > 0 && item.quantity <= 99);
+  }
+} catch (error) {
+  cart = [];
+}
+
+function money(amount) {
+  return "₹" + amount.toLocaleString("en-IN");
+}
+
+function findProduct(id) {
+  return products.find(product => product.id === id);
+}
+
+function saveCart() {
+  try {
+    localStorage.setItem("shoplite-cart", JSON.stringify(cart));
+  } catch (error) {
+    // Storage may be disabled in the browser.
+  }
+  updateCartCount();
+}
+
+function updateCartCount() {
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const badge = document.getElementById("cart-count");
+  if (badge) badge.textContent = count;
+}
+
+function addToCart(id, quantity = 1) {
+  if (!findProduct(id) || !Number.isInteger(quantity) || quantity < 1) return false;
+  const item = cart.find(item => item.id === id);
+  if (item && item.quantity + quantity > 99) return false;
+  if (item) {
+    item.quantity += quantity;
+  } else {
+    cart.push({ id: id, quantity: Math.min(quantity, 99) });
+  }
+  saveCart();
+  return true;
+}
+
+function changeQuantity(id, amount) {
+  const item = cart.find(item => item.id === id);
+  if (!item) return;
+  item.quantity = Math.min(99, item.quantity + amount);
+  if (item.quantity <= 0) removeFromCart(id);
+  saveCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+}
+
+function clearCart() {
+  cart = [];
+  saveCart();
+}
+
+function cartTotals() {
+  const subtotal = cart.reduce((sum, item) => sum + findProduct(item.id).price * item.quantity, 0);
+  const delivery = subtotal > 0 && subtotal < 1000 ? 79 : 0;
+  return { subtotal: subtotal, delivery: delivery, total: subtotal + delivery };
+}
+
+// This is a demo session flag, NOT secure authentication.
+function isLoggedIn() {
+  try {
+    return sessionStorage.getItem("shoplite-demo-session") === "true";
+  } catch (error) {
+    return false;
+  }
+}
+
+function setLoggedIn(value) {
+  try {
+    if (value) sessionStorage.setItem("shoplite-demo-session", "true");
+    else sessionStorage.removeItem("shoplite-demo-session");
+  } catch (error) {
+    return false;
+  }
+  updateAccountLink();
+  return true;
+}
+
+function updateAccountLink() {
+  const link = document.getElementById("account-link");
+  if (link) link.textContent = isLoggedIn() ? "Account" : "Login";
+}
+
+updateCartCount();
+updateAccountLink();
+
+// Refresh a page restored from the browser back/forward cache.
+window.addEventListener("pageshow", event => {
+  if (event.persisted) window.location.reload();
+});

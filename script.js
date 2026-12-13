@@ -1,41 +1,9 @@
-const products = [
-  { id: 1, name: "Studio Wireless", category: "Audio", price: 2499, image: "headphones.jpg", description: "Comfortable over-ear headphones." },
-  { id: 2, name: "Pocket Buds", category: "Audio", price: 1499, image: "earbuds.jpg", description: "Compact earbuds and charging case." },
-  { id: 3, name: "Power Go", category: "Charging", price: 1299, image: "power-bank.jpg", description: "A slim everyday power bank." },
-  { id: 4, name: "Dual Wall Charger", category: "Charging", price: 699, image: "wall-charger.jpg", description: "Compact two-port wall adapter." },
-  { id: 5, name: "Soft Touch Case", category: "Accessories", price: 499, image: "phone-case.jpg", description: "A protective sage-green phone case." },
-  { id: 6, name: "Braided USB-C", category: "Charging", price: 349, image: "usb-cable.jpg", description: "Durable one-metre charging cable." }
-];
-
 const productList = document.getElementById("product-list");
 const cartItems = document.getElementById("cart-items");
 const search = document.getElementById("search");
 const sort = document.getElementById("sort");
 const message = document.getElementById("message");
 let activeCategory = "All";
-let cart = [];
-
-// Load the cart saved in this browser.
-try {
-  cart = JSON.parse(localStorage.getItem("shoplite-cart")) || [];
-  if (!Array.isArray(cart)) cart = [];
-  cart = cart.filter(item => products.some(product => product.id === item.id)
-    && Number.isInteger(item.quantity) && item.quantity > 0 && item.quantity <= 99);
-} catch (error) {
-  cart = [];
-}
-
-function money(amount) {
-  return "₹" + amount.toLocaleString("en-IN");
-}
-
-function saveCart() {
-  try {
-    localStorage.setItem("shoplite-cart", JSON.stringify(cart));
-  } catch (error) {
-    // Shopping still works if browser storage is unavailable.
-  }
-}
 
 function renderProducts() {
   const term = search.value.trim().toLowerCase();
@@ -60,61 +28,34 @@ function renderProducts() {
     const card = document.createElement("article");
     card.className = "product";
     card.innerHTML = `
-      <img src="images/${product.image}" alt="${product.name}" loading="lazy">
+      <a class="product-image-link" href="product.html?id=${product.id}">
+        <img src="images/${product.image}" alt="${product.name}" loading="lazy">
+      </a>
       <div class="product-info">
         <p class="category">${product.category}</p>
-        <h3>${product.name}</h3>
+        <h3><a href="product.html?id=${product.id}">${product.name}</a></h3>
         <p class="description">${product.description}</p>
         <div class="product-bottom">
           <span class="price">${money(product.price)}</span>
-          <button type="button" class="add-button" data-id="${product.id}" aria-label="Add ${product.name} to bag">+ Add</button>
+          <button type="button" class="add-button" data-id="${product.id}" aria-label="Add ${product.name} to cart">+ Add</button>
         </div>
+        <a class="details-link" href="product.html?id=${product.id}">View details</a>
       </div>`;
     productList.appendChild(card);
   });
 }
 
-function addToCart(id) {
-  const item = cart.find(item => item.id === id);
-  if (!item) {
-    cart.push({ id: id, quantity: 1 });
-  } else if (item.quantity < 99) {
-    item.quantity++;
-  } else {
-    message.textContent = "Maximum quantity reached.";
-    return;
-  }
-  message.textContent = "Added to your bag.";
-  updateCart();
-}
-
-function changeQuantity(id, amount) {
-  const item = cart.find(item => item.id === id);
-  if (!item) return;
-  item.quantity = Math.min(99, item.quantity + amount);
-  if (item.quantity <= 0) {
-    cart = cart.filter(item => item.id !== id);
-  }
-  message.textContent = "";
-  updateCart();
-}
-
 function updateCart() {
   cartItems.innerHTML = "";
-  let subtotal = 0;
-  let count = 0;
 
   cart.forEach(item => {
-    const product = products.find(product => product.id === item.id);
-    subtotal += product.price * item.quantity;
-    count += item.quantity;
-
+    const product = findProduct(item.id);
     const row = document.createElement("div");
     row.className = "cart-item";
     row.innerHTML = `
-      <img src="images/${product.image}" alt="">
+      <a href="product.html?id=${product.id}"><img src="images/${product.image}" alt="${product.name}"></a>
       <div>
-        <h3>${product.name}</h3>
+        <h3><a href="product.html?id=${product.id}">${product.name}</a></h3>
         <p>${money(product.price * item.quantity)}</p>
         <div class="quantity">
           <button data-action="minus" data-id="${item.id}" aria-label="Decrease ${product.name} quantity">−</button>
@@ -127,18 +68,16 @@ function updateCart() {
   });
 
   if (cart.length === 0) {
-    cartItems.innerHTML = '<p class="empty">Your bag is empty. Add something you like.</p>';
+    cartItems.innerHTML = '<p class="empty">Your cart is empty. Add something you like.</p>';
   }
 
-  // Delivery is free for orders of ₹1,000 or more.
-  const delivery = subtotal > 0 && subtotal < 1000 ? 79 : 0;
-  document.getElementById("subtotal").textContent = money(subtotal);
-  document.getElementById("delivery").textContent = delivery ? money(delivery) : "Free";
-  document.getElementById("total").textContent = money(subtotal + delivery);
-  document.getElementById("cart-count").textContent = count;
+  const totals = cartTotals();
+  document.getElementById("subtotal").textContent = money(totals.subtotal);
+  document.getElementById("delivery").textContent = totals.delivery ? money(totals.delivery) : "Free";
+  document.getElementById("total").textContent = money(totals.total);
   document.getElementById("checkout").disabled = cart.length === 0;
   document.getElementById("clear-cart").disabled = cart.length === 0;
-  saveCart();
+  updateCartCount();
 }
 
 document.querySelectorAll(".filter").forEach(button => {
@@ -157,7 +96,10 @@ sort.addEventListener("change", renderProducts);
 
 productList.addEventListener("click", event => {
   const button = event.target.closest(".add-button");
-  if (button) addToCart(Number(button.dataset.id));
+  if (!button) return;
+  const added = addToCart(Number(button.dataset.id));
+  message.textContent = added ? "Added to your cart." : "Maximum quantity reached.";
+  updateCart();
 });
 
 cartItems.addEventListener("click", event => {
@@ -166,24 +108,19 @@ cartItems.addEventListener("click", event => {
   const id = Number(button.dataset.id);
   if (button.dataset.action === "plus") changeQuantity(id, 1);
   if (button.dataset.action === "minus") changeQuantity(id, -1);
-  if (button.dataset.action === "remove") {
-    cart = cart.filter(item => item.id !== id);
-    message.textContent = "";
-    updateCart();
-  }
+  if (button.dataset.action === "remove") removeFromCart(id);
+  message.textContent = "";
+  updateCart();
 });
 
 document.getElementById("clear-cart").addEventListener("click", () => {
-  cart = [];
-  message.textContent = "Bag cleared.";
+  clearCart();
+  message.textContent = "Cart cleared.";
   updateCart();
 });
 
 document.getElementById("checkout").addEventListener("click", () => {
-  if (cart.length === 0) return;
-  cart = [];
-  updateCart();
-  message.textContent = "Demo order placed! No payment was collected.";
+  if (cart.length > 0) window.location.href = "checkout.html";
 });
 
 renderProducts();

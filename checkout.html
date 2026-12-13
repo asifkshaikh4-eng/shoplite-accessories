@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | ShopLite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><div class="container nav">
+    <a href="index.html" class="logo">shop<span>lite.</span></a>
+    <nav aria-label="Main navigation"><a href="index.html#products">Shop</a><a href="login.html" id="account-link">Login</a><a href="index.html#cart" class="cart-link">Cart <span id="cart-count">0</span></a></nav>
+  </div></header>
+  <main class="container inner-page">
+    <p class="breadcrumb"><a href="index.html#cart">Cart</a> / Checkout</p>
+    <h1 class="checkout-title">Checkout</h1>
+    <p class="small-note">Demo checkout — no payment is collected and no real shipment will be arranged.</p>
+    <div id="checkout-layout" class="checkout-layout">
+      <section class="form-panel">
+        <div id="login-required" class="demo-box" hidden>
+          <h2>Sign in to continue</h2>
+          <p>Use the free sample demo account to complete your order.</p>
+          <a href="login.html?next=checkout" class="hero-button">Login to demo account</a>
+        </div>
+        <form id="order-form" hidden>
+          <h2>Delivery details</h2>
+          <p class="small-note">Sample details are prefilled. Please do not enter personal information.</p>
+          <label for="customer-name">Sample full name</label>
+          <input id="customer-name" value="Demo Shopper" required readonly>
+          <label for="address">Sample address</label>
+          <input id="address" value="123 Sample Street" required readonly>
+          <div class="form-row">
+            <div><label for="city">City</label><input id="city" value="Pune" required readonly></div>
+            <div><label for="postal">Postal code</label><input id="postal" value="411001" required readonly></div>
+          </div>
+          <h2 class="payment-heading">Payment method</h2>
+          <div class="demo-box"><strong>Demo cash on delivery</strong><p>No payment details are needed.</p></div>
+          <button id="place-order" class="checkout form-submit" type="submit">Place demo order</button>
+        </form>
+        <p id="empty-order" class="empty" hidden>Your cart is empty. <a href="index.html#products">Continue shopping</a>.</p>
+      </section>
+      <aside class="cart-panel checkout-summary">
+        <h2>Order summary</h2>
+        <div id="order-items"></div>
+        <div class="totals">
+          <div><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+          <div><span>Delivery</span><strong id="delivery">Free</strong></div>
+          <div class="total"><span>Total</span><strong id="total">₹0</strong></div>
+        </div>
+        <a href="index.html#cart" class="details-link">Edit cart</a>
+      </aside>
+    </div>
+    <section id="order-success" class="form-panel success-panel" hidden>
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2>Demo order confirmed!</h2>
+      <p id="order-reference"></p>
+      <p id="order-amount"></p>
+      <p>No payment was collected. This is a simulated purchase.</p>
+      <a href="index.html#products" class="hero-button">Continue shopping</a>
+    </section>
+  </main>
+  <footer><div class="container footer-content"><a href="index.html" class="logo">shop<span>lite.</span></a><p>Frontend learning project · HTML, CSS &amp; JavaScript</p></div></footer>
+  <script src="products.js"></script><script src="shop.js"></script><script src="checkout.js"></script>
+</body>
+</html>

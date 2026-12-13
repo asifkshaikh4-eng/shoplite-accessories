@@ -12,7 +12,8 @@
       <a href="#top" class="logo">shop<span>lite.</span></a>
       <nav aria-label="Main navigation">
         <a href="#products">Shop</a>
-        <a href="#cart" class="cart-link">Bag <span id="cart-count">0</span></a>
+        <a href="login.html" id="account-link">Login</a>
+        <a href="#cart" class="cart-link">Cart <span id="cart-count">0</span></a>
       </nav>
     </div>
   </header>
@@ -25,10 +26,10 @@
         <p>Explore thoughtful accessories for your phone, work and everyday life.</p>
         <a class="hero-button" href="#products">Explore the collection</a>
       </div>
-      <div class="hero-detail">
+      <a href="product.html?id=1" class="hero-detail" aria-label="View Studio Wireless product">
         <img src="images/headphones.jpg" alt="Black over-ear wireless headphones">
         <div><p>Featured essential</p><strong>Studio Wireless</strong><span>₹2,499</span></div>
-      </div>
+      </a>
     </section>
 
     <section id="products" class="shop-section">
@@ -59,7 +60,7 @@
         <div id="product-list" class="product-grid"></div>
         <aside id="cart" class="cart-panel" aria-labelledby="cart-title">
           <div class="cart-heading">
-            <h2 id="cart-title">Your bag</h2>
+            <h2 id="cart-title">Your cart</h2>
             <button id="clear-cart" class="text-button" type="button">Clear</button>
           </div>
           <div id="cart-items"></div>
@@ -68,7 +69,7 @@
             <div><span>Delivery</span><strong id="delivery">₹0</strong></div>
             <div class="total"><span>Total</span><strong id="total">₹0</strong></div>
           </div>
-          <button id="checkout" class="checkout" type="button" disabled>Place demo order</button>
+          <button id="checkout" class="checkout" type="button" disabled>Proceed to checkout</button>
           <p class="small-note">Demo store only. No payment or real order is processed.</p>
           <p id="message" class="message" role="status"></p>
         </aside>
@@ -82,6 +83,8 @@
       <p>Frontend learning project · HTML, CSS &amp; JavaScript</p>
     </div>
   </footer>
+  <script src="products.js"></script>
+  <script src="shop.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
