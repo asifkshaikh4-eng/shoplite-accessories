@@ -24,15 +24,22 @@
         </div>
         <form id="order-form" hidden>
           <h2>Delivery details</h2>
-          <p class="small-note">Sample details are prefilled. Please do not enter personal information.</p>
+          <p class="small-note">Saved fictional profile details are prefilled. Please do not enter personal information.</p>
           <label for="customer-name">Sample full name</label>
           <input id="customer-name" value="Demo Shopper" required readonly>
+          <label for="contact-email">Sample contact email</label>
+          <input id="contact-email" type="email" value="demo@shoplite.example" readonly>
+          <label for="contact-phone">Sample phone number (optional)</label>
+          <input id="contact-phone" type="tel" readonly>
           <label for="address">Sample address</label>
           <input id="address" value="123 Sample Street" required readonly>
           <div class="form-row">
             <div><label for="city">City</label><input id="city" value="Pune" required readonly></div>
             <div><label for="postal">Postal code</label><input id="postal" value="411001" required readonly></div>
           </div>
+          <label for="state">State</label>
+          <input id="state" value="Maharashtra" required readonly>
+          <a href="profile.html?next=checkout#edit-profile" class="details-link">Edit profile and delivery details</a>
           <h2 class="payment-heading">Payment method</h2>
           <div class="demo-box"><strong>Demo cash on delivery</strong><p>No payment details are needed.</p></div>
           <button id="place-order" class="checkout form-submit" type="submit">Place demo order</button>

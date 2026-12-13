@@ -2,7 +2,19 @@ const orderForm = document.getElementById("order-form");
 const loginRequired = document.getElementById("login-required");
 const orderItems = document.getElementById("order-items");
 
+function fillDeliveryDetails() {
+  const profile = getDemoProfile();
+  document.getElementById("customer-name").value = profile.name;
+  document.getElementById("contact-email").value = profile.email;
+  document.getElementById("contact-phone").value = profile.phone;
+  document.getElementById("address").value = profile.address;
+  document.getElementById("city").value = profile.city;
+  document.getElementById("state").value = profile.state;
+  document.getElementById("postal").value = profile.postal;
+}
+
 function renderOrder() {
+  if (isLoggedIn()) fillDeliveryDetails();
   orderItems.innerHTML = "";
   cart.forEach(item => {
     const product = findProduct(item.id);

@@ -1163,3 +1163,64 @@ nav a:hover, .product h3 a:hover, .breadcrumb a:hover {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Edit profile form */
+.profile-heading-actions, .profile-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-heading-actions button, .profile-heading-actions a {
+  font-size: 14px;
+}
+
+.profile-editor {
+  scroll-margin-top: 20px;
+}
+
+.profile-editor h3 {
+  margin: 22px 0 2px;
+  font-size: 16px;
+  color: #294f3c;
+}
+
+.profile-form-actions {
+  margin-top: 23px;
+}
+
+.profile-form-actions .text-button {
+  margin-left: auto;
+}
+
+#profile-message:empty, #profile-form-message:empty {
+  display: none;
+}
+
+#profile-message {
+  margin: 0;
+}
+
+.profile-user h2, #profile-welcome {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .profile-heading-actions, .profile-form-actions {
+    width: 100%;
+  }
+
+  .profile-heading-actions > *, .profile-form-actions > button:not(.text-button) {
+    flex: 1;
+    text-align: center;
+  }
+
+  .profile-form-actions .text-button {
+    margin-left: 0;
+  }
+
+  .profile-editor .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

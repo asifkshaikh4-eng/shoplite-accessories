@@ -99,6 +99,43 @@ function updateAccountLink() {
   }
 }
 
+// Editable sample details, shared by the profile and checkout pages.
+const defaultDemoProfile = {
+  name: "Demo Shopper",
+  email: "demo@shoplite.example",
+  phone: "",
+  address: "123 Sample Street",
+  city: "Pune",
+  state: "Maharashtra",
+  postal: "411001"
+};
+
+function getDemoProfile() {
+  const profile = { ...defaultDemoProfile };
+  try {
+    const saved = JSON.parse(localStorage.getItem("shoplite-profile"));
+    if (saved && typeof saved === "object") {
+      Object.keys(profile).forEach(key => {
+        if (typeof saved[key] === "string" && saved[key].length <= 160) {
+          profile[key] = saved[key];
+        }
+      });
+    }
+  } catch (error) {
+    // Use the sample details if browser storage is unavailable.
+  }
+  return profile;
+}
+
+function saveDemoProfile(profile) {
+  try {
+    localStorage.setItem("shoplite-profile", JSON.stringify(profile));
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
 // Demo order history: only fictional product purchases, never passwords or addresses.
 function getDemoOrders() {
   try {

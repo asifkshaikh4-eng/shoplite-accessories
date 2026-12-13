@@ -25,15 +25,19 @@
     </section>
     <div id="profile-content" hidden>
       <div class="profile-heading">
-        <div><p class="eyebrow">MY ACCOUNT</p><h1>Welcome, Demo Shopper.</h1><p>Manage your sample account and review your demo orders.</p></div>
-        <button type="button" class="outline-button" id="logout">Log out</button>
+        <div><p class="eyebrow">MY ACCOUNT</p><h1 id="profile-welcome">Welcome, Demo Shopper.</h1><p>Manage your sample account and review your demo orders.</p></div>
+        <div class="profile-heading-actions">
+          <a href="checkout.html" id="return-checkout" class="outline-button" hidden>Back to checkout</a>
+          <button type="button" class="hero-button" id="edit-profile-button">Edit profile</button>
+          <button type="button" class="outline-button" id="logout">Log out</button>
+        </div>
       </div>
       <div class="profile-layout">
         <aside class="profile-sidebar">
           <div class="profile-card profile-user">
-            <div class="profile-avatar" aria-hidden="true">DS</div>
-            <h2>Demo Shopper</h2>
-            <p>demo@shoplite.example</p>
+            <div class="profile-avatar" id="profile-avatar" aria-hidden="true">DS</div>
+            <h2 id="profile-display-name">Demo Shopper</h2>
+            <p id="profile-display-email">demo@shoplite.example</p>
             <span class="profile-session"><span aria-hidden="true">●</span> Demo session active</span>
           </div>
           <nav class="profile-menu" aria-label="Account navigation">
@@ -49,11 +53,42 @@
             <div><p>Cart items</p><strong id="profile-cart-count">0</strong></div>
             <div><p>Demo order total</p><strong id="profile-spend">₹0</strong></div>
           </section>
+          <p id="profile-message" class="message" role="status"></p>
+          <section id="edit-profile" class="profile-card form-panel profile-editor" aria-labelledby="edit-profile-title" hidden>
+            <h2 id="edit-profile-title">Edit profile</h2>
+            <p class="section-subtitle">Update fictional contact and delivery details. Only use sample information; changes stay in this browser.</p>
+            <form id="profile-form">
+              <h3>Personal details</h3>
+              <div class="form-row">
+                <div><label for="edit-name">Full name</label><input id="edit-name" name="name" maxlength="80" required autocomplete="off"></div>
+                <div><label for="edit-email">Contact email</label><input id="edit-email" name="email" type="email" maxlength="120" required autocomplete="off"></div>
+              </div>
+              <label for="edit-phone">Sample phone number (optional)</label>
+              <input id="edit-phone" name="phone" type="tel" maxlength="24" autocomplete="off" placeholder="Leave blank or use a fictional number">
+              <p class="small-note">Contact email does not change the fixed demo login credentials.</p>
+              <h3>Delivery address</h3>
+              <label for="edit-address">Street address</label>
+              <input id="edit-address" name="address" maxlength="160" required autocomplete="off">
+              <div class="form-row">
+                <div><label for="edit-city">City</label><input id="edit-city" name="city" maxlength="80" required autocomplete="off"></div>
+                <div><label for="edit-state">State</label><input id="edit-state" name="state" maxlength="80" required autocomplete="off"></div>
+              </div>
+              <label for="edit-postal">Postal code</label>
+              <input id="edit-postal" name="postal" maxlength="12" required autocomplete="off">
+              <div class="profile-form-actions">
+                <button type="submit" class="hero-button">Save changes</button>
+                <button type="button" class="outline-button" id="cancel-profile">Cancel</button>
+                <button type="button" class="text-button" id="reset-profile-form">Use sample defaults</button>
+              </div>
+              <p id="profile-form-message" class="message" role="status"></p>
+            </form>
+          </section>
           <section id="account-details" class="profile-card">
             <h2>Account details</h2>
             <dl class="profile-details">
-              <div><dt>Full name</dt><dd>Demo Shopper</dd></div>
-              <div><dt>Email address</dt><dd>demo@shoplite.example</dd></div>
+              <div><dt>Full name</dt><dd id="profile-name">Demo Shopper</dd></div>
+              <div><dt>Contact email</dt><dd id="profile-email">demo@shoplite.example</dd></div>
+              <div><dt>Phone number</dt><dd id="profile-phone">Not added</dd></div>
               <div><dt>Account type</dt><dd>Frontend demo account</dd></div>
               <div><dt>Session</dt><dd>Signed in on this browser tab</dd></div>
             </dl>
@@ -64,12 +99,12 @@
             <div id="order-history"></div>
           </section>
           <section id="delivery-address" class="profile-card">
-            <h2>Delivery address</h2>
+            <div class="section-heading"><h2>Delivery address</h2><button type="button" id="edit-address-button" class="text-button">Edit address</button></div>
             <p class="section-subtitle">Sample address used for demo checkout.</p>
-            <address class="sample-address"><strong>Demo Shopper</strong><br>123 Sample Street<br>Pune, Maharashtra 411001</address>
+            <address class="sample-address"><strong id="delivery-name">Demo Shopper</strong><br><span id="delivery-street">123 Sample Street</span><br><span id="delivery-city">Pune, Maharashtra 411001</span></address>
             <p class="small-note">This is a fictional address. No real shipment or payment is processed.</p>
           </section>
-          <p class="small-note">This profile displays public sample details. Demo order history is stored in localStorage on this browser; no real personal information is collected.</p>
+          <p class="small-note">Use fictional details only. Sample profile information and demo order history are stored locally in this browser and are not transmitted to a server.</p>
         </div>
       </div>
     </div>

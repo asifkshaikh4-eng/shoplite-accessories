@@ -12,7 +12,7 @@ A responsive electronics-accessory storefront built using HTML, CSS and vanilla 
 - Individual product pages with descriptions, specifications, image galleries and quantity controls.
 - Dynamic homepage with an full-width promotional carousel with new hero artwork, five-second autoplay and no manual controls, clickable collection cards, header search and a budget filter.
 - Demo login and logout using sessionStorage.
-- Dedicated profile page with sample account details, cart count, delivery address and local demo order history.
+- Dedicated profile page with editable sample name, contact email, optional phone and delivery address. Changes are saved locally and prefilled during checkout. Includes cart count and local demo order history.
 - Buy now and checkout pages with a simulated order confirmation; demo order history is saved in localStorage (up to 25 orders).
 - Category filters, text search and price sorting.
 - Shopping cart with quantity controls, remove and clear actions.
@@ -51,4 +51,4 @@ Email: `demo@shoplite.example`
 
 Password: `demo123`
 
-These are fixed public test credentials for a client-side simulation, not secure authentication. A session flag is stored for sign-in, and fictional order details are saved locally in this browser; the password is not saved. Do not enter real credentials or personal details. No payments, addresses or bookings are transmitted.
+These are fixed public test credentials for a client-side simulation, not secure authentication. A session flag is stored for sign-in, and fictional profile and order details are saved locally in this browser; the password is not saved. Do not enter real credentials or personal details. The editable sample contact email does not change the fixed demo login credentials. No payments, addresses or bookings are transmitted.
